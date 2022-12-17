@@ -7,7 +7,7 @@ COPY ./pom.xml ./pom.xml
 VOLUME /root/.m2
 RUN mvn dependency:go-offline -B
 COPY ./src ./src
-RUN mvn package -DskipTests && cp ./target/gateway-0.0.1-SNAPSHOT.jar app.jar
+RUN mvn package -DskipTests && cp ./target/example-0.0.1-SNAPSHOT.jar app.jar
 
 FROM openjdk:18-jdk-alpine3.14
 COPY --from=maven /root/.m2 /root/.m2
